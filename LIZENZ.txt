@@ -1,0 +1,13 @@
+Bright Words By Nabs
+
+Wörterbuch: Die Dateien paare.bin, koepfe.bin und innen.bin sind aus der deutsch-englischen Wortliste
+"de-en.txt" von BEOLINGUS / Ding (Version devel 2026-12-18) erzeugt.
+Copyright (c) Frank Richter <frank.richter@hrz.tu-chemnitz.de>, 1995 - 2026
+Lizenz: GNU General Public License, Version 2 oder neuer (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
+Quelle der Wortliste: https://ftp.tu-chemnitz.de/pub/Local/urz/ding/
+
+Aufbereitet mit build_db.py und build_web.py (liegen bei):
+  python3 build_db.py de-en.txt woerterbuch.sqlite
+  python3 build_web.py woerterbuch.sqlite .
+
+Die .bin-Dateien sind gzip-komprimierte Textdateien. Die Programme stehen unter derselben Lizenz.
