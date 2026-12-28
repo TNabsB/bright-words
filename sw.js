@@ -1,5 +1,5 @@
 /* Hält die App ohne Internet lauffähig. Bei jeder Änderung an der App die Versionsnummer erhöhen. */
-const SHELL = 'bw-app-1';
+const SHELL = 'bw-app-2';
 const FILES = ['./', 'index.html', 'style.css', 'core.js', 'app.js', 'manifest.webmanifest', 'symbol-180.png', 'symbol-192.png', 'symbol-512.png'];
 
 self.addEventListener('install', (e) => {

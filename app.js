@@ -25,9 +25,11 @@
     star: 'M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z',
     train: 'M4 8.5h12.5v11H4zM7.5 8.5v-4H20v11h-3.5M7.5 14l2 2 3.5-3.8',
     back: 'M14.5 5 8 12l6.5 7', speak: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11',
-    gear: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.8v4.4M9 14.8v4.4', share: 'M12 15V3.5M8 7l4-3.5L16 7M7 10.5H5.5v10h13v-10H17', minus: 'M5 12h14'
+    gear: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.8v4.4M9 14.8v4.4', share: 'M12 15V3.5M8 7l4-3.5L16 7M7 10.5H5.5v10h13v-10H17', minus: 'M5 12h14', cross: 'M8.5 8.5l7 7M15.5 8.5l-7 7'
   };
   const btn = (act, text, kind = '', value = '') => `<button class="btn ${kind}" data-a="${act}" data-v="${esc(value)}">${text}</button>`;
+  // Eingabefeld mit Kreuzchen zum Leeren; sichtbar nur, solange etwas im Feld steht (style.css)
+  const clearable = (input, id) => `<div class="clearable">${input}<button type="button" class="clear" data-a="clear" data-v="${id}" aria-label="Eingabe löschen"><span>${svg(I.cross, 22)}</span></button></div>`;
   const starIcon = (id) => svg(I.star, 25, store.isFavorite(id) ? 'currentColor' : 'none');
   const bar = (card) => {
     const n = store.stage(card), s = store.state(card);
@@ -58,7 +60,7 @@
 
   function searchView() {
     return `<main class="page" data-k="search"><h1 class="title">Bright Words <small>By Nabs</small></h1>
-      <input class="field" id="q" type="search" enterkeyhint="search" aria-label="Wort nachschlagen" placeholder="Englisch oder Deutsch" value="${esc(ui.q)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      ${clearable(`<input class="field" id="q" type="search" enterkeyhint="search" aria-label="Wort nachschlagen" placeholder="Englisch oder Deutsch" value="${esc(ui.q)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`, 'q')}
       <div id="hits" class="stack">${hits()}</div></main>`;
   }
   function hits() {
@@ -121,7 +123,7 @@
     let body = '', foot = '';
     if (s.phase === 'ask') {
       body = `<form data-f="answer" id="answer" class="stack"><label for="a" class="muted">${s.isExtra ? 'Noch eine ' + adj + ' Bedeutung' : 'Eine ' + adj + ' Bedeutung genügt'}</label>
-        <input class="field" id="a" name="t" lang="${other(c.from)}" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        ${clearable(`<input class="field" id="a" name="t" lang="${other(c.from)}" placeholder=" " enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`, 'a')}
         <p class="warn" id="note" role="status">${esc(s.note)}</p>
         <div class="two"><button type="button" class="btn quiet" data-a="giveup">Weiß ich nicht</button><button class="btn">Prüfen</button></div></form>`;
     } else if (s.phase === 'right') {
@@ -157,6 +159,12 @@
     tab(v) { if (ui.entry) history.back(); show(() => { ui.tab = v; ui.entry = null; }); },
     open(v) { store.remember(v); history.pushState({ entry: v }, ''); show(() => { ui.entry = v; ui.all.clear(); ui.scroll['entry ' + v] = 0; }); },
     back() { history.back(); },
+    clear(v) {
+      const f = document.getElementById(v);
+      f.value = '';
+      f.dispatchEvent(new Event('input', { bubbles: true }));
+      f.focus({ preventScroll: true });
+    },
     star(v) { store.toggle(v); if (ui.tab === 'search' && !ui.entry) document.getElementById('hits').innerHTML = hits(); else draw(); },
     all(v) { const id = Number(v); show(() => (ui.all.has(id) ? ui.all.delete(id) : ui.all.add(id))); },
     speak(v) { speak(v.slice(3), v.slice(0, 2)); },
